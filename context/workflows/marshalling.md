@@ -57,25 +57,45 @@ Reconcile tracker prerequisites under the workspace's tracker policy. Where it r
 edges, keep them aligned; do not silently erase a human-authored tracker dependency merely because the two systems
 disagree. Record the reason for each correction and obtain any required approval.
 
-## Promote in priority order
+## Promote and mark urgency
 
-Once grouping and dependency assessment are complete, promote eligible chunks in the workspace's intended priority
-order. A dependent can be ready while blocked on its prerequisite; queue position is not a substitute for the dependency
-edge. Excluded or unapproved work stays unpromoted, even if the user broadly asked to marshal.
+Once grouping and dependency assessment are complete, promote approved, prepared chunks. A dependent can be ready while
+blocked on its prerequisite; priority is not a substitute for the dependency edge. Excluded or unapproved work stays
+unpromoted, even if the user broadly asked to marshal.
 
-## Reorder only where needed
+Do not rely on promotion order to make work urgent. When authorized work must jump the line, set its urgency to the
+appropriate tenant urgency by ID or slug:
 
-Inspect the resulting queue. Move a ready chunk only where new work must jump work already ready, not merely to repeat
-an order already established by promotion. The queue is shared across projects in the tenant: a project-scoped request
-does not authorize reprioritizing another project's work.
+```sh
+blizzard hub chunk set "$CHUNK" --urgency "$URGENCY" --tenant "$TENANT" --hub-url "$HUB_URL"
+```
+
+Urgency does not grant approval, satisfy dependencies, or make a runner available or eligible. The edit leaves rank
+unchanged. For how urgency and rank affect claims, see
+[claim order](blizzard-context:/domain/work/ranking.md#claim-order-is-not-a-third-ranked-list). Inspect the queue and
+use manual rank moves when warranted by local policy. The queue is shared across projects in the tenant: a
+project-scoped request does not authorize reprioritizing another project's work, whether by urgency or rank.
+
+## Investigate stalled urgent work
+
+For a runner that could serve the work, inspect the hub's explanation:
+
+```sh
+blizzard hub runner next "$RUNNER" --tenant "$TENANT" --hub-url "$HUB_URL"
+```
+
+It shows the next chunk and passed chunks with reasons, including blocked prerequisites or ineligibility. This is the
+hub's best account from its runner information, not a promise of a claim. Check runner availability and capacity and
+other evidence through [work inspection](../work/inspect.md).
 
 ## Report the result
 
-Report the ingested work, surviving groups, dependency edges, promotions, and queue moves, with the reason for each. For
-an edge, name what the dependent builds on or the rewrite that requires ordering. Include excluded work and external
-prerequisites, the chunks they hold back, and any decision still needed from the operator.
+Report the ingested work, surviving groups, dependency edges, promotions, urgency changes, and queue moves, with the
+reason for each. For an edge, name what the dependent builds on or the rewrite that requires ordering. Include excluded
+work and external prerequisites, the chunks they hold back, observed outcomes of stalled-work investigations, and any
+decision still needed from the operator.
 
-Read back the resulting groups, dependencies, statuses, and queue rather than treating command acceptance as proof of
-the final arrangement. Distinguish a proposed plan from mutations actually applied.
+Read back the resulting groups, dependencies, statuses, urgencies, and queue rather than treating command acceptance as
+proof of the final arrangement. Distinguish a proposed plan from mutations actually applied.
 
 [Back to workflows](./index.md)
