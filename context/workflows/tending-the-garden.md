@@ -24,8 +24,7 @@ their exact contracts.
   or `never`. The window bounds only the measurement series that follows the table.
 - **Cadence-kept pairs.** `hub cadence list` lists the live cadences. For each one, `hub cadence get <slug>` names each
   chore's routine, and `hub cadence errands <slug>` lists its errands, one per chore and scope, with each one's state,
-  last run, and `due_at`. A pair with an errand is kept by its cadence and is not one to start by hand. Both verbs say
-  on stderr when the hub's `cadences` flag is off; then a cadence mints nothing, and no pair is kept.
+  last run, and `due_at`. A pair with an errand is kept by its cadence and is not one to start by hand.
 - **Runs in flight.** `hub run list --since <start> --until <end>` lists runs in the chosen window. Correlate their
   chunks with [unfinished work](../work/inspect.md); extend the window when it would miss an older active run. An
   undelivered, nonterminal run still holds its pair, including while paused or waiting on a person. Do not start it
