@@ -63,6 +63,9 @@ Once grouping and dependency assessment are complete, promote approved, prepared
 blocked on its prerequisite; priority is not a substitute for the dependency edge. Excluded or unapproved work stays
 unpromoted, even if the user broadly asked to marshal.
 
+A chunk keeps the tenant's default urgency unless the user names another. `blizzard hub urgency list` shows the tenant's
+urgencies, most urgent first, and marks the default.
+
 Do not rely on promotion order to make work urgent. When authorized work must jump the line, set its urgency to the
 appropriate tenant urgency by ID or slug:
 
